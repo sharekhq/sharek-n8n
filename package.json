@@ -1,6 +1,6 @@
 {
   "name": "n8n-nodes-sharek",
-  "version": "0.1.1",
+  "version": "0.1.2",
   "description": "n8n community node for Sharek — schedule and automate social media posts",
   "keywords": [
     "social media",
@@ -13,7 +13,8 @@
   "homepage": "https://sharek.app",
   "author": {
     "name": "Sharek",
-    "url": "https://github.com/sharekhq"
+    "url": "https://github.com/sharekhq",
+    "email": "mo@sharek.app"
   },
   "repository": {
     "type": "git",
