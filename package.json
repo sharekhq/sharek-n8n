@@ -1,22 +1,23 @@
 {
-  "name": "n8n-nodes-postiz",
-  "version": "0.2.17",
-  "description": "The ultimate social media scheduling tool",
+  "name": "n8n-nodes-sharek",
+  "version": "0.1.0",
+  "description": "n8n community node for Sharek — schedule and automate social media posts",
   "keywords": [
     "social media",
     "scheduling tool",
     "social media scheduling tool",
+    "sharek",
     "n8n-community-node-package"
   ],
   "license": "MIT",
-  "homepage": "https://postiz.com",
+  "homepage": "https://sharek.app",
   "author": {
-    "name": "Nevo David",
-    "email": "nevo@postiz.com"
+    "name": "Sharek",
+    "url": "https://github.com/sharekhq"
   },
   "repository": {
     "type": "git",
-    "url": "https://github.com/gitroomhq/postiz-n8n"
+    "url": "https://github.com/sharekhq/sharek-n8n"
   },
   "engines": {
     "node": ">=20.15"
@@ -37,10 +38,10 @@
   "n8n": {
     "n8nNodesApiVersion": 1,
     "credentials": [
-      "dist/credentials/PostizApi.credentials.js"
+      "dist/credentials/SharekApi.credentials.js"
     ],
     "nodes": [
-      "dist/nodes/Postiz/Postiz.node.js"
+      "dist/nodes/Sharek/Sharek.node.js"
     ]
   },
   "devDependencies": {
@@ -49,6 +50,7 @@
     "eslint-plugin-n8n-nodes-base": "^1.16.3",
     "gulp": "^5.0.0",
     "prettier": "^3.5.3",
+    "rimraf": "^5.0.10",
     "typescript": "^5.8.2"
   },
   "peerDependencies": {

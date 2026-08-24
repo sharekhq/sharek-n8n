@@ -7,26 +7,25 @@ import {
 	NodeOperationError,
 } from 'n8n-workflow';
 import { NodeConnectionType } from 'n8n-workflow';
-import { postizApiRequest } from './GenericFunctions';
+import { sharekApiRequest } from './GenericFunctions';
 
-export class Postiz implements INodeType {
+export class Sharek implements INodeType {
 	description: INodeTypeDescription = {
-		displayName: 'Postiz',
-		name: 'postiz',
-		// eslint-disable-next-line n8n-nodes-base/node-class-description-icon-not-svg
-		icon: 'file:postiz.png',
+		displayName: 'Sharek',
+		name: 'sharek',
+		icon: 'file:sharek.svg',
 		group: ['output'],
 		version: 1,
 		subtitle: '={{$parameter["operation"]}}',
-		description: 'Consume Postiz API',
+		description: 'Consume Sharek API',
 		defaults: {
-			name: 'Postiz',
+			name: 'Sharek',
 		},
 		inputs: [NodeConnectionType.Main],
 		outputs: [NodeConnectionType.Main],
 		credentials: [
 			{
-				name: 'postizApi',
+				name: 'sharekApi',
 				required: true,
 			},
 		],
@@ -40,8 +39,8 @@ export class Postiz implements INodeType {
 					{
 						name: 'Create Post',
 						value: 'createPost',
-						description: 'Schedule a post to Postiz',
-						action: 'Schedule a post to postiz',
+						description: 'Schedule a post to Sharek',
+						action: 'Schedule a post to sharek',
 					},
 					{
 						name: 'Delete Post',
@@ -70,8 +69,8 @@ export class Postiz implements INodeType {
 					{
 						name: 'Upload File',
 						value: 'uploadFile',
-						description: 'Upload a file to Postiz',
-						action: 'Upload a file to postiz',
+						description: 'Upload a file to Sharek',
+						action: 'Upload a file to sharek',
 					},
 					{
 						name: 'Video Function',
@@ -347,7 +346,7 @@ export class Postiz implements INodeType {
 								default: '',
 								required: true,
 								description:
-									'ID of the channel (you can get from the get channels operation or from the Postiz UI)',
+									'ID of the channel (you can get from the get channels operation or from the Sharek UI)',
 							},
 							{
 								displayName: 'Group',
@@ -703,7 +702,7 @@ export class Postiz implements INodeType {
 						posts,
 					};
 
-					responseData = await postizApiRequest.call(this, 'POST', '/posts', body);
+					responseData = await sharekApiRequest.call(this, 'POST', '/posts', body);
 				}
 
 				if (operation === 'getPosts') {
@@ -717,7 +716,7 @@ export class Postiz implements INodeType {
 						...(customer && { customer }),
 					};
 
-					responseData = await postizApiRequest.call(this, 'GET', '/posts', {}, query);
+					responseData = await sharekApiRequest.call(this, 'GET', '/posts', {}, query);
 				}
 
 				if (operation === 'uploadFile') {
@@ -740,16 +739,16 @@ export class Postiz implements INodeType {
 
 					const formData = new FormData();
 					formData.append('file', blob, binaryData.fileName);
-					responseData = await postizApiRequest.call(this, 'POST', '/upload', formData);
+					responseData = await sharekApiRequest.call(this, 'POST', '/upload', formData);
 				}
 
 				if (operation === 'getIntegrations') {
-					responseData = await postizApiRequest.call(this, 'GET', '/integrations');
+					responseData = await sharekApiRequest.call(this, 'GET', '/integrations');
 				}
 
 				if (operation === 'deletePost') {
 					const postId = this.getNodeParameter('postId', i) as string;
-					responseData = await postizApiRequest.call(this, 'DELETE', `/posts/${postId}`);
+					responseData = await sharekApiRequest.call(this, 'DELETE', `/posts/${postId}`);
 				}
 
 				if (operation === 'generateVideo') {
@@ -775,7 +774,7 @@ export class Postiz implements INodeType {
 						});
 					}
 
-					responseData = await postizApiRequest.call(this, 'POST', '/generate-video', body);
+					responseData = await sharekApiRequest.call(this, 'POST', '/generate-video', body);
 				}
 
 				if (operation === 'videoFunction') {
@@ -802,7 +801,7 @@ export class Postiz implements INodeType {
 						});
 					}
 
-					responseData = await postizApiRequest.call(this, 'POST', '/video/function', body);
+					responseData = await sharekApiRequest.call(this, 'POST', '/video/function', body);
 				}
 
 				const executionData = this.helpers.constructExecutionMetaData(
