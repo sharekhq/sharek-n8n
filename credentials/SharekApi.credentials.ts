@@ -8,6 +8,7 @@ import {
 export class SharekApi implements ICredentialType {
 	name = 'sharekApi';
 	displayName = 'Sharek API';
+	icon = 'file:../nodes/Sharek/sharek.svg' as const;
 	documentationUrl = 'https://github.com/sharekhq/sharek-n8n#readme';
 	properties: INodeProperties[] = [
 		{

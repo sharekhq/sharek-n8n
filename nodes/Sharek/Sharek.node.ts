@@ -4,6 +4,8 @@ import {
 	INodeExecutionData,
 	INodeType,
 	INodeTypeDescription,
+	JsonObject,
+	NodeApiError,
 	NodeOperationError,
 } from 'n8n-workflow';
 import { NodeConnectionType } from 'n8n-workflow';
@@ -16,6 +18,7 @@ export class Sharek implements INodeType {
 		icon: 'file:sharek.svg',
 		group: ['output'],
 		version: 1,
+		usableAsTool: true,
 		subtitle: '={{$parameter["operation"]}}',
 		description: 'Consume Sharek API',
 		defaults: {
@@ -821,7 +824,9 @@ export class Sharek implements INodeType {
 					continue;
 				}
 				// If continueOnFail is false, throw the error to stop execution
-				throw error;
+				// (NodeApiError returns an existing NodeApiError unchanged, so request
+				// errors from sharekApiRequest pass through without double-wrapping)
+				throw new NodeApiError(this.getNode(), error as JsonObject, { itemIndex: i });
 			}
 		}
 
