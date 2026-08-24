@@ -1,6 +1,6 @@
 {
   "name": "n8n-nodes-sharek",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "description": "n8n community node for Sharek — schedule and automate social media posts",
   "keywords": [
     "social media",
